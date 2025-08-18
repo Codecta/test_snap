@@ -1,0 +1,87 @@
+{
+  "name": "test-snap",
+  "displayName": "Test Snap",
+  "description": "Instantly capture variables and parameters during debugging to generate unit tests with AI assistance.",
+  "version": "0.1.0",
+  "publisher": "codecta",
+  "engines": {
+    "vscode": "^1.83.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onDebug"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "test-snap.copyAllForCurrentMethod",
+        "title": "Test Snap: Copy All Variables For Current Method"
+      },
+      {
+        "command": "test-snap.copyEntryParamsForCurrentMethod",
+        "title": "Test Snap: Copy Entry Parameters For Current Method"
+      },
+      {
+        "command": "test-snap.createTestPromptForCurrentMethod",
+        "title": "Test Snap: Create Test Prompt For Current Method"
+      }
+    ],
+    "configuration": {
+      "title": "Test Snap",
+      "properties": {
+        "testSnap.maxExpandDepth": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "description": "How deep to recursively expand complex variables from the debug adapter."
+        },
+        "testSnap.maxItems": {
+          "type": "number",
+          "default": 200,
+          "minimum": 1,
+          "description": "Soft cap on the number of variables/items to expand per request."
+        },
+        "testSnap.maxArrayItems": {
+          "type": "number",
+          "default": 50,
+          "minimum": 1,
+          "description": "Max number of array-like (indexed) children to fetch per container."
+        },
+        "testSnap.showOrigins": {
+          "type": "boolean",
+          "default": true,
+          "description": "When copying all variables, also show an Origins section mapping assigned variables to the callee function where applicable."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "test-snap.copyAllForCurrentMethod",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "inDebugMode && debugState == 'stopped'"
+      },
+      {
+        "command": "test-snap.copyEntryParamsForCurrentMethod",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p",
+        "when": "inDebugMode && debugState == 'stopped'"
+      },
+      {
+        "command": "test-snap.createTestPromptForCurrentMethod",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "inDebugMode && debugState == 'stopped'"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/codecta/test-snap.git"
+  },
+  "license": "MIT"
+} 
